@@ -55,7 +55,10 @@ Animated 3D Character
 ```
 Motion_Capture/
 |
-|-- main.py
+|-- characters/
+|   |-- X_bot.fbx
+|   |-- Y_bot.fbx
+|
 |-- requirements.txt
 |-- README.md
 |
@@ -72,28 +75,26 @@ Motion_Capture/
 |-- outputs/
 ```
 
-Input videos and generated output files are local working files and do not need to be included in the GitHub repository.
 
 ## Requirements
 
 - Windows 10 or Windows 11
 - Python 3.13
-- Blender (Python API `bpy`, used from the Scripting tab)
+- Blender 5.3.0 (Python API `bpy`, used from the Scripting tab)
 - OpenCV
 - MediaPipe
 - NumPy
-- A rigged humanoid character in T-pose or A-pose (tested with Mixamo's X Bot)
+- A rigged humanoid character in T-pose or A-pose (tested with Mixamo's X Bot, and Mixamo's Y Bot )
 
 ## Installation
 
 ### 1. Clone the repository
 
 ```bash
-git clone https://github.com/YOUR_USERNAME/AI-Motion-Capture.git
+git clone https://github.com/salim4dev/AI-Motion-Capture.git
 cd AI-Motion-Capture
 ```
 
-Replace `YOUR_USERNAME` with your GitHub username.
 
 ### 2. Create a virtual environment
 
@@ -144,6 +145,7 @@ Place a video containing a visible person in:
 ```
 videos/input/
 ```
+and change VIDEO_PATH at the top of scripts/detect_pose.py
 
 For best results, the video should show the person's full body clearly, with minimal occlusion.
 
@@ -177,6 +179,8 @@ The JSON file contains the frame number, the timestamp in milliseconds, and the 
   }
 ]
 ```
+Generated video:
+![Mediapipe Marks](videos/demo/mediapipe.gif)
 
 ### 4. Animate a character in Blender
 
@@ -186,11 +190,13 @@ Copying landmark positions directly onto a character does not work: every charac
 
 **Steps**
 
-1. In Blender, create a new file, delete the default cube, camera and light, then import the character (for example Mixamo's X Bot as FBX, T-pose, with skeleton).
+1. In Blender, create a new file, delete the default cube, camera and light, then import the character (for example Mixamo's Y Bot as FBX, T-pose, with skeleton).
+![Y Bot in T pose](videos/demo/ybot_tpose.png)
 2. Open the **Scripting** tab and load `scripts/blender_retarget.py`.
 3. Set the parameters at the top of the script (see below).
 4. Run the script. It places rotation keyframes on the character's armature.
 5. Press `Space` to play the animation.
+![Y Bot Animated](videos/demo/animated.gif)
 
 **Script parameters**
 
@@ -263,6 +269,11 @@ This project is an ongoing experiment in AI-assisted motion capture and 3D anima
 
 The current implementation extracts human pose motion from video, exports 3D landmarks, and retargets them onto a rigged humanoid character in Blender.
 
+## Technologies
+
+[MediaPipe Pose](https://developers.google.com/mediapipe/solutions/vision/pose_landmarker) · [Blender](https://www.blender.org/) (API Python `bpy`) · [FFmpeg](https://ffmpeg.org/) · [Mixamo](https://www.mixamo.com/) ( X Bot, Y Bot 3D characters)
+
 ## Author
 
 Created as a personal project exploring computer vision, 3D animation and AI-based motion capture.
+TEEEEEST
