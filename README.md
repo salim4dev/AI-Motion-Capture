@@ -274,6 +274,6 @@ The current implementation extracts human pose motion from video, exports 3D lan
 [MediaPipe Pose](https://developers.google.com/mediapipe/solutions/vision/pose_landmarker) · [Blender](https://www.blender.org/) (API Python `bpy`) · [FFmpeg](https://ffmpeg.org/) · [Mixamo](https://www.mixamo.com/) ( X Bot, Y Bot 3D characters)
 
 ## Author
+[salim4dev](https://github.com/salim4dev)
 
 Created as a personal project exploring computer vision, 3D animation and AI-based motion capture.
-TEEEEEST
